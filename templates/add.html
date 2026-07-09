@@ -8,11 +8,14 @@
     <h1>Add Expense</h1>
 
     <p>Expense form.</p>
-    <input type="text" placeholder="Expense Name"><br/>
-    <input type="number" placeholder="Amount"><br/>
-    <input type="text" placeholder="Category"><br/>
-    <input type="date" placeholder="Date"><br/>
-    <button>submit</button>
+    <a href="/"><button>Back to home</button></a><br/>
+    <form action="/submit" method="post"> 
+    <input type="text" name="Expense_name" placeholder="Expense name"><br/>
+    <input type="number" name="Amount"  placeholder="Amount"><br/>
+    <input type="text" name="Category" placeholder="Category"><br/>
+    <input type="date" name="Date" placeholder="Date"><br/>
+    <button type="submit">submit</button>
+    </form>
 
 </body>
 </html>
