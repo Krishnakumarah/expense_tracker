@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask,request,render_template
+from flask import Flask,request,render_template,redirect,url_for
 
 app=Flask(__name__)
 
@@ -31,7 +31,16 @@ def submit_expense():
     conn.commit()
     conn.close()
 
-    return "Expense saved successfully!"
+    return """<!DOCTYPE html>
+<html>
+<body>
+
+    <h1>expense added successfully</h1>
+    <button type="button" ><a href="/">add expense</a></button>
+    </form>
+
+</body>
+</html>"""
 
 if __name__=="__main__":
     app.run(debug=True)
