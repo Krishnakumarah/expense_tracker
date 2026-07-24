@@ -2,7 +2,22 @@ import sqlite3
 from flask import Flask,request,render_template,redirect,url_for
 
 app=Flask(__name__)
+def create_database():
+    conn = sqlite3.connect("expense.db")
+    cursor = conn.cursor()
 
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS expenses(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        expense_name TEXT,
+        amount REAL,
+        category TEXT,
+        date TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
 @app.route("/")
 def home():
     return render_template ("index.html")
@@ -11,6 +26,21 @@ def home():
 def add():
     return render_template("add.html")
 
+@app.route("/expenses")
+def expenses():
+
+    conn = sqlite3.connect("expense.db")
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM expenses")
+
+    all_expenses = cursor.fetchall()
+
+    conn.close()
+
+    print(all_expenses)
+
+    return "Done" 
 
 @app.route("/submit", methods=["POST"])
 def submit_expense():
@@ -20,27 +50,20 @@ def submit_expense():
     category = request.form.get("category")
     date = request.form.get("date")
 
+    print(request.form)
+
     conn = sqlite3.connect("expense.db")
     cursor = conn.cursor()
 
     cursor.execute("""
-        INSERT INTO expenses(expense_name, amount, category, date)
+        INSERT INTO expenses (expense_name, amount, category, date)
         VALUES (?, ?, ?, ?)
     """, (name, amount, category, date))
 
     conn.commit()
     conn.close()
 
-    return """<!DOCTYPE html>
-<html>
-<body>
-
-    <h1>expense added successfully</h1>
-    <button type="button" ><a href="/">add expense</a></button>
-    </form>
-
-</body>
-</html>"""
-
-if __name__=="__main__":
+    return redirect(url_for("expenses"))
+if __name__ == "__main__":
+    create_database()      # <-- This creates the table
     app.run(debug=True)
