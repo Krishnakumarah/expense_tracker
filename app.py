@@ -40,7 +40,9 @@ def expenses():
 
     print(all_expenses)
 
-    return "Done" 
+    return render_template(
+    "expenses.html",
+    expenses=all_expenses) 
 
 @app.route("/submit", methods=["POST"])
 def submit_expense():
