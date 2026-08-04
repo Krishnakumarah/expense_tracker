@@ -66,6 +66,21 @@ def submit_expense():
     conn.close()
 
     return redirect(url_for("expenses"))
+@app.route("/delete/<int:id>")
+def delete(id):
+
+    conn = sqlite3.connect("expense.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM expenses WHERE id = ?",
+        (id,)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for("expenses"))
 if __name__ == "__main__":
     create_database()      # <-- This creates the table
     app.run(debug=True)
