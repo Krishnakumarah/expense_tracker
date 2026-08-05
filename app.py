@@ -28,7 +28,7 @@ def add():
 
 @app.route("/expenses")
 def expenses():
-
+    search = request.args.get("search")
     conn = sqlite3.connect("expense.db")
     cursor = conn.cursor()
 
@@ -66,6 +66,7 @@ def submit_expense():
     conn.close()
 
     return redirect(url_for("expenses"))
+
 @app.route("/delete/<int:id>")
 def delete(id):
 
@@ -81,6 +82,55 @@ def delete(id):
     conn.close()
 
     return redirect(url_for("expenses"))
+
+@app.route("/edit/<int:id>")
+def edit(id):
+
+    conn = sqlite3.connect("expense.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM expenses WHERE id = ?",
+        (id,)
+    )
+
+    expense = cursor.fetchone()
+
+    conn.close()
+
+    return render_template(
+        "edit.html",
+        expense=expense
+    )
+@app.route("/update/<int:id>", methods=["POST"])
+def update(id):
+
+    name = request.form.get("expense_name")
+    amount = request.form.get("amount")
+    category = request.form.get("category")
+    date = request.form.get("date")
+
+    conn = sqlite3.connect("expense.db")
+    cursor = conn.cursor()
+
+    cursor.execute(
+        """
+        UPDATE expenses
+        SET expense_name = ?,
+            amount = ?,
+            category = ?,
+            date = ?
+        WHERE id = ?
+        """,
+        (name, amount, category, date, id)
+    )
+
+    conn.commit()
+    conn.close()
+
+    return redirect(url_for("expenses"))
+
+
 if __name__ == "__main__":
     create_database()      # <-- This creates the table
     app.run(debug=True)

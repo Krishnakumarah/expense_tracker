@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<h1>Edit Expense</h1>
+
+<form action="/update/{{ expense[0] }}" method="POST">
+
+    <input
+        type="text"
+        name="expense_name"
+        value="{{ expense[1] }}"
+    >
+
+    <input
+        type="number"
+        name="amount"
+        value="{{ expense[2] }}"
+    >
+
+    <input
+        type="text"
+        name="category"
+        value="{{ expense[3] }}"
+    >
+
+    <input
+        type="date"
+        name="date"
+        value="{{ expense[4] }}"
+    >
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+</body>
+</html>

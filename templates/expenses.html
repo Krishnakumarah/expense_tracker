@@ -4,6 +4,15 @@
     <title>All Expenses</title>
 </head>
 <body>
+    <form action="/expenses" method="GET"> 
+        <input type="text"
+               name="search"
+               placeholder="search expenses
+               >
+               <button type="submit">search</button>
+
+
+    </form>
 
 <h1>All Expenses</h1>
 
@@ -28,6 +37,10 @@
     <td>{{ expense[4] }}</td>
     <td><a href="/delete/{{expense[0]}}">
             <button>Delete</button>
+        </a>
+        <a href="/edit/{{ expense[0] }}">
+            <button>Edit</button>
+
         </a>
     </td>
     
